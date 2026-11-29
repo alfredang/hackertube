@@ -18,11 +18,12 @@ META = os.path.join(ROOT, "data", "meta.json")
 def _key():
     if os.environ.get("YOUTUBE_API_KEY"):
         return os.environ["YOUTUBE_API_KEY"]
-    f = os.path.expanduser("~/.hackertube_env")  # YOUTUBE_API_KEY=... (kept out of the repo)
-    if os.path.exists(f):
-        for line in open(f):
-            if line.startswith("YOUTUBE_API_KEY="):
-                return line.split("=", 1)[1].strip() or None
+    # project .env (git-ignored) or ~/.hackertube_env: YOUTUBE_API_KEY=...
+    for f in (os.path.join(ROOT, ".env"), os.path.expanduser("~/.hackertube_env")):
+        if os.path.exists(f):
+            for line in open(f):
+                if line.startswith("YOUTUBE_API_KEY="):
+                    return line.split("=", 1)[1].strip() or None
     return None
 
 

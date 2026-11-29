@@ -268,7 +268,7 @@ function filterPanel(base, f, open) {
   return `<button class="filter-btn" id="fbtn"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filters${active ? ` (${active})` : ''}</button>
   <div class="filters" id="fpanel" ${open ? '' : 'hidden'}>${Object.entries(FILTERS).filter(([k]) => avail(k)).map(([k, F]) =>
     `<div><h4>${F.title}</h4>${Object.entries(F.opts).filter(([o]) => k !== 'sort' || sortOk(o)).map(([o, label]) =>
-      `<a href="${link(k, o)}" class="${f[k] === o || (k === 'sort' && !f.sort && o === 'best') ? 'on' : ''}">${label}</a>`).join('')}</div>`).join('')}</div>`;
+      `<a href="${link(k, o)}" class="${f[k] === o ? 'on' : (k === 'sort' && !f.sort && o === 'best') ? 'on def' : ''}">${label}</a>`).join('')}</div>`).join('')}</div>`;
 }
 function viewBrowse(params, base = 'browse', heading = '', list = V) {
   setNav(base === 'browse' ? 'browse' : base === 'longs' ? 'longs' : '');

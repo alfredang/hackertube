@@ -9,7 +9,7 @@ no tracking. Inspired by [Andrej Karpathy's HackerTube](https://karpathy.bearblo
 
 ![HackerTube — home screen](screenshot.png)
 
-**11,027 videos** recommended by at least two different HN users · **39,222** HN comments · **2007–2026** ·
+**10,894 videos** recommended by at least two different HN users · **38,780** HN comments · **2007–2026** ·
 **112 topics** in 15 areas
 
 ## Features
@@ -26,7 +26,8 @@ no tracking. Inspired by [Andrej Karpathy's HackerTube](https://karpathy.bearblo
   "Because you watched …".
 - **Watch page.** Shows the HN comments that recommended the video, rated *Strongly recommends* / *Recommends* /
   *Mentions* and linked to HN, plus a co-recommended **Up next** list (same people, same threads) with autoplay.
-- **Browse.** Filters for type, hidden gems and evergreen, plus sort options, 112 topic pages and search. Liked,
+- **Browse.** Filters for upload date, type, duration, hidden gems (under 100K YouTube views) and evergreen, plus
+  sorts by HN score, recency, upload date, views, like ratio and recommender count, 112 topic pages and search. Liked,
   History and Watch later pages.
 - **Keyboard shortcuts.** Press `?` for the list (`/` search, `j`/`k` move, `l` like, `w` later, `x` not interested,
   `n` next, `r` random, `d` dark mode, `g h`/`g b`/`g c` navigation). Dark mode is included.
@@ -115,10 +116,10 @@ Or skip the data steps: clone this repo, which already contains the built `site/
 | 4 | `pipeline/enrich.py` | Runs `claude -p --model sonnet` in batches of 40: keep/drop, strength per commenter, summary, type, topics, tags, evergreen |
 | 5 | `pipeline/build.py` | Requires 2+ genuine recommenders, scores the videos, computes related videos, writes `site/data/*.json` and the export |
 
-**YouTube metadata:** without an API key the site has no durations, view counts or upload dates, so the duration and
-upload-date filters and the view-based sorts are hidden automatically. To add them, create a key in Google Cloud with
-*YouTube Data API v3* enabled and put it in `~/.hackertube_env` as `YOUTUBE_API_KEY=...`, outside the repo. Then run
-steps 3 and 5 again.
+**YouTube metadata:** step 3 reads `YOUTUBE_API_KEY` from the environment, from the project `.env` (git-ignored) or
+from `~/.hackertube_env`. Create the key in Google Cloud with *YouTube Data API v3* enabled, and restrict the key to
+that API. A full run uses about 320 of the 10,000 free daily quota units. Without a key, the pipeline falls back to
+oEmbed and the site hides the duration and upload-date filters and the view-based sorts.
 
 ## Project structure
 

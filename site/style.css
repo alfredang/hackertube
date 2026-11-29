@@ -67,6 +67,7 @@ h1.page { font-size: 24px; margin: 8px 0 4px; }
 .filters a:hover { color: var(--fg); }
 .filters a.on { color: var(--fg); font-weight: 600; }
 .filters a.on::after { content: "  ✕"; color: var(--fg2); font-weight: 400; }
+.filters a.on.def::after { content: ""; }
 
 /* ---------- grid ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 16px; }
