@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackerTube — videos Hacker News recommends</title>
+<meta name="description" content="A YouTube-style site built only from videos that Hacker News commenters recommended. No accounts, no tracking, no slop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6600'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  // apply theme before paint
+  (function () {
+    var t = localStorage.getItem('ht:theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn" id="menuBtn" aria-label="Menu" title="Menu">
+    <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="logo" href="#/" aria-label="HackerTube home">
+    <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></span>
+    <span>Hacker<b>Tube</b></span>
+  </a>
+  <form class="search" id="searchForm" role="search">
+    <input id="q" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search">
+    <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </form>
+  <div class="top-right">
+    <button class="icon-btn" id="helpBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Dark mode (d)">
+      <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="side" id="side">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#/browse" data-nav="browse"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Browse</a>
+  <a href="#/longs" data-nav="longs"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M10 10l5 2.5-5 2.5z"/></svg>Longs</a>
+  <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Categories</a>
+  <hr>
+  <a href="#/liked" data-nav="liked"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.5L12.5 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg>Liked</a>
+  <a href="#/history" data-nav="history"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>History</a>
+  <a href="#/later" data-nav="later"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Watch later</a>
+  <hr>
+  <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings &amp; data</a>
+  <a href="#/about" data-nav="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg>About</a>
+  <p class="side-foot" id="sideFoot"></p>
+  <footer class="powered-by">Powered by <a href="https://www.tertiaryinfotech.com/" target="_blank" rel="noopener">Tertiary Infotech Academy Pte Ltd</a></footer>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<main id="app" tabindex="-1"><div class="loading">Loading the HN-approved internet…</div></main>
+
+<div class="modal" id="help" hidden>
+  <div class="modal-box" role="dialog" aria-label="Keyboard shortcuts">
+    <h2>Keyboard shortcuts</h2>
+    <div class="keys">
+      <div><kbd>/</kbd> Search</div>
+      <div><kbd>j</kbd> <kbd>k</kbd> / arrows: Move between videos</div>
+      <div><kbd>Enter</kbd> Open selected video</div>
+      <div><kbd>Esc</kbd> Back / close</div>
+      <div><kbd>n</kbd> Next video (watch page)</div>
+      <div><kbd>l</kbd> Like</div>
+      <div><kbd>w</kbd> Watch later</div>
+      <div><kbd>x</kbd> Not interested</div>
+      <div><kbd>r</kbd> Random video</div>
+      <div><kbd>y</kbd> Open on YouTube</div>
+      <div><kbd>d</kbd> Toggle dark mode</div>
+      <div><kbd>g</kbd> <kbd>h</kbd> Home · <kbd>g</kbd> <kbd>b</kbd> Browse · <kbd>g</kbd> <kbd>c</kbd> Categories</div>
+      <div><kbd>g</kbd> <kbd>l</kbd> Liked · <kbd>g</kbd> <kbd>y</kbd> History · <kbd>g</kbd> <kbd>w</kbd> Watch later</div>
+      <div><kbd>?</kbd> This help</div>
+    </div>
+    <button class="btn" id="helpClose">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
